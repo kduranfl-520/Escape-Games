@@ -894,6 +894,9 @@ function hunt(h){
 }
 function themeOf(v){let m=v.match(/^(?:loc|f)-([a-z]+)/);if(m&&LOCS.some(l=>l.id===m[1]))return m[1];const g=GAMES.find(x=>x.id===v);if(g)return g.loc||"vegas";const h=HUNTS.find(x=>x.id===v);return h?h.loc:""}
 function render(){document.documentElement.setAttribute("data-t",themeOf(view));window.scrollTo(0,0);if(view.startsWith("loc-")){const l=LOCS.find(x=>"loc-"+x.id===view);if(l){locScreen(l);return}}const f=FOLDERS.find(x=>x.id===view);if(f){folder(f);return}const g=GAMES.find(x=>x.id===view);if(g){escape(g);return}const h=HUNTS.find(x=>x.id===view);h?hunt(h):home();}
+const BUILD="20261127-1";
+(function(){const go=async()=>{try{if(!/^https?:/.test(location.protocol))return;const u=location.origin+location.pathname;const r=await fetch(u+"?_="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const BUILD="([^"]+)"/);if(!m||m[1]===BUILD)return;let k="upd-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(u+"?v="+m[1])}catch(e){}};go();document.addEventListener("visibilitychange",()=>{if(!document.hidden)go()})})();
+
 render();
 </script>
 </body>
